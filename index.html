@@ -90,7 +90,7 @@ const MSAL_CONFIG = {
   auth: {
     clientId: 'c1c5c9f6-f764-4c66-b5ed-c5ac385f669a',
     authority: 'https://login.microsoftonline.com/c498c1f7-99ac-42e6-bd6f-e819bf40f167',
-    redirectUri: 'https://alechodson.github.io/probation-companion/auth.html',
+    redirectUri: 'https://alechodson.github.io/probation-companion/',
     navigateToLoginRequestUrl: false
   },
   cache: {
@@ -163,7 +163,7 @@ async function msalSignIn() {
     } catch (e) { console.warn('[MSAL] ssoSilent failed:', e.message); }
 
     setStatus('Opening Microsoft sign-in...');
-    const resp = await msalInstance.loginPopup({ scopes: GRAPH_SCOPES });
+    const resp = await msalInstance.loginPopup({ scopes: GRAPH_SCOPES, redirectUri: 'https://alechodson.github.io/probation-companion/' });
     applySession(resp.account.username, resp.account.name);
 
   } catch (e) {
@@ -189,7 +189,6 @@ function doSignOut() {
     msalInstance = new msal.PublicClientApplication(MSAL_CONFIG);
     await msalInstance.initialize();
 
-    // MSAL ready - enable the button
     const btn = document.getElementById('btnSignin');
     const btnTxt = document.getElementById('btnSigninText');
     if (btn) btn.disabled = false;
