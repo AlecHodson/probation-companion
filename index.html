@@ -3,102 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Dixon — Probation Support</title>
+<title>John Dixon - Probation Support</title>
 <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: column; }
-
-  .header {
-    background: #0a2240;
-    color: white;
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  }
+  .header { background: #0a2240; color: white; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
   .header-left { display: flex; align-items: center; gap: 14px; }
-  .header-logo {
-    width: 38px; height: 38px; background: #c9a84c;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 16px; color: #0a2240;
-  }
+  .header-logo { width: 38px; height: 38px; background: #c9a84c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #0a2240; }
   .header-title { font-size: 17px; font-weight: 600; }
   .header-sub { font-size: 12px; color: #a0b4c8; margin-top: 2px; }
   .header-right { font-size: 12px; color: #a0b4c8; text-align: right; }
-  .signout-btn {
-    margin-top: 4px; background: transparent; border: 1px solid #a0b4c8;
-    color: #a0b4c8; padding: 3px 10px; border-radius: 4px; cursor: pointer;
-    font-size: 11px;
-  }
+  .signout-btn { margin-top: 4px; background: transparent; border: 1px solid #a0b4c8; color: #a0b4c8; padding: 3px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; }
   .signout-btn:hover { background: rgba(255,255,255,0.1); }
-
-  .trial-banner {
-    background: #c9a84c; color: #0a2240;
-    text-align: center; padding: 8px 16px;
-    font-size: 13px; font-weight: 600;
-  }
-
-  #signin-screen {
-    flex: 1; display: flex; align-items: center; justify-content: center;
-    padding: 40px 20px;
-  }
-  .signin-card {
-    background: white; border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-    padding: 40px 36px; max-width: 420px; width: 100%; text-align: center;
-  }
-  .signin-logo {
-    width: 64px; height: 64px; background: #0a2240;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 20px; font-size: 26px; font-weight: 700; color: #c9a84c;
-  }
+  .trial-banner { background: #c9a84c; color: #0a2240; text-align: center; padding: 8px 16px; font-size: 13px; font-weight: 600; }
+  #signin-screen { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+  .signin-card { background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 40px 36px; max-width: 420px; width: 100%; text-align: center; }
+  .signin-logo { width: 64px; height: 64px; background: #0a2240; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 26px; font-weight: 700; color: #c9a84c; }
   .signin-card h2 { color: #0a2240; font-size: 20px; margin-bottom: 8px; }
   .signin-card p { color: #555; font-size: 14px; margin-bottom: 28px; line-height: 1.5; }
-  .signin-btn {
-    background: #0a2240; color: white; border: none;
-    padding: 13px 28px; border-radius: 6px; font-size: 15px;
-    font-weight: 600; cursor: pointer; width: 100%;
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-  }
+  .signin-btn { background: #0a2240; color: white; border: none; padding: 13px 28px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
   .signin-btn:hover { background: #0d2d54; }
   .signin-btn img { width: 20px; height: 20px; }
-  .signin-error {
-    margin-top: 16px; color: #c0392b; font-size: 13px;
-    background: #fdf0ef; border-radius: 6px; padding: 10px 14px; display: none;
-  }
+  .signin-error { margin-top: 16px; color: #c0392b; font-size: 13px; background: #fdf0ef; border-radius: 6px; padding: 10px 14px; display: none; }
   .signin-status { margin-top: 14px; color: #888; font-size: 13px; min-height: 20px; }
-
-  #denied-screen {
-    flex: 1; display: none; align-items: center; justify-content: center;
-    padding: 40px 20px;
-  }
-  .denied-card {
-    background: white; border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-    padding: 40px 36px; max-width: 420px; width: 100%; text-align: center;
-  }
+  #denied-screen { flex: 1; display: none; align-items: center; justify-content: center; padding: 40px 20px; }
+  .denied-card { background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 40px 36px; max-width: 420px; width: 100%; text-align: center; }
   .denied-icon { font-size: 48px; margin-bottom: 16px; }
   .denied-card h2 { color: #c0392b; font-size: 20px; margin-bottom: 10px; }
   .denied-card p { color: #555; font-size: 14px; line-height: 1.6; }
   .denied-card a { color: #0a2240; font-weight: 600; }
-  .retry-btn {
-    margin-top: 20px; background: #0a2240; color: white; border: none;
-    padding: 10px 24px; border-radius: 6px; font-size: 14px; cursor: pointer;
-  }
-
+  .retry-btn { margin-top: 20px; background: #0a2240; color: white; border: none; padding: 10px 24px; border-radius: 6px; font-size: 14px; cursor: pointer; }
   #chat-screen { flex: 1; display: none; flex-direction: column; }
   .chat-container { flex: 1; display: flex; flex-direction: column; padding: 16px; max-width: 900px; width: 100%; margin: 0 auto; }
-  .chat-frame {
-    flex: 1; border: none; border-radius: 10px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-    min-height: calc(100vh - 200px);
-    background: white;
-  }
-  .chat-footer {
-    text-align: center; padding: 12px; font-size: 12px; color: #888;
-  }
+  .chat-frame { flex: 1; border: none; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); min-height: calc(100vh - 200px); background: white; }
+  .chat-footer { text-align: center; padding: 12px; font-size: 12px; color: #888; }
   .chat-footer a { color: #0a2240; font-weight: 600; }
 </style>
 </head>
@@ -119,7 +58,7 @@
 </div>
 
 <div class="trial-banner">
-  Trial System — Your feedback is appreciated. Please share any comments with Alec Hodson.
+  Trial System &mdash; Your feedback is appreciated. Please share any comments with Alec Hodson.
 </div>
 
 <div id="signin-screen">
@@ -181,15 +120,8 @@ const CHAT_URL = 'https://aios-api.implementai.net/api/support-team/lines/88bd21
 
 const msalInstance = new msal.PublicClientApplication(MSAL_CONFIG);
 
-function setStatus(msg) {
-  document.getElementById('signin-status').textContent = msg;
-}
-
-function showError(msg) {
-  const el = document.getElementById('signin-error');
-  el.textContent = msg;
-  el.style.display = 'block';
-}
+function setStatus(msg) { document.getElementById('signin-status').textContent = msg; }
+function showError(msg) { const el = document.getElementById('signin-error'); el.textContent = msg; el.style.display = 'block'; }
 
 function showScreen(name) {
   document.getElementById('signin-screen').style.display = name === 'signin' ? 'flex' : 'none';
@@ -213,50 +145,43 @@ function checkAccess(account) {
   }
 }
 
+// Use loginRedirect as primary — avoids all popup blocking issues
 async function doSignIn() {
   try {
-    setStatus('Opening Microsoft sign-in...');
-    const result = await msalInstance.loginPopup({
+    setStatus('Redirecting to Microsoft sign-in...');
+    await msalInstance.loginRedirect({
       scopes: ['User.Read'],
       prompt: 'select_account'
     });
-    if (result && result.account) {
-      checkAccess(result.account);
-    }
   } catch (e) {
     setStatus('');
-    if (e.errorCode === 'user_cancelled') {
-      showError('Sign-in was cancelled. Please try again.');
-    } else {
-      try {
-        await msalInstance.loginRedirect({ scopes: ['User.Read'] });
-      } catch (e2) {
-        showError('Sign-in failed. Please try again or contact IT support.');
-      }
-    }
+    showError('Sign-in failed. Please try again or contact IT support.');
   }
 }
 
 function doSignOut() {
-  msalInstance.logoutPopup().catch(() => msalInstance.logoutRedirect());
+  msalInstance.logoutRedirect().catch(() => {});
 }
 
 (async function init() {
   try {
     await msalInstance.initialize();
 
+    // Handle return from redirect
     const redirectResult = await msalInstance.handleRedirectPromise();
     if (redirectResult && redirectResult.account) {
       checkAccess(redirectResult.account);
       return;
     }
 
+    // Check for cached account
     const accounts = msalInstance.getAllAccounts();
     if (accounts.length > 0) {
       checkAccess(accounts[0]);
       return;
     }
 
+    // Try silent SSO
     setStatus('Checking for existing sign-in...');
     try {
       const silentResult = await msalInstance.ssoSilent({ scopes: ['User.Read'] });
@@ -265,7 +190,7 @@ function doSignOut() {
         return;
       }
     } catch (e) {
-      // No silent session — show sign-in button
+      // No silent session - show sign-in button
     }
     setStatus('');
   } catch (e) {
