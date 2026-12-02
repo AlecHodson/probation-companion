@@ -20,7 +20,7 @@
     .signin-title { font-size: 20px; font-weight: 700; color: #0d2240; margin-bottom: 8px; }
     .signin-sub { font-size: 14px; color: #666; margin-bottom: 28px; line-height: 1.5; }
     .btn-signin { background: #0d2240; color: #fff; border: none; border-radius: 8px; padding: 14px 24px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s; }
-    .btn-signin:hover { background: #1a3a6b; }
+    .btn-signin:hover:not(:disabled) { background: #1a3a6b; }
     .btn-signin:disabled { opacity: 0.6; cursor: not-allowed; }
     .signin-status { margin-top: 14px; font-size: 13px; color: #666; min-height: 20px; }
     .signin-error { margin-top: 12px; background: #fff0f0; border: 1px solid #ffcccc; border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #c0392b; display: none; }
@@ -48,7 +48,7 @@
     <div class="header-sub">Complete Childcare Group</div>
   </div>
 </div>
-<div class="trial-banner">Trial System &mdash; Your feedback is appreciated. Please share any comments with Alec Hodson.</div>
+<div class="trial-banner">Trial System - Your feedback is appreciated. Please share any comments with Alec Hodson.</div>
 
 <div class="main">
 
@@ -57,9 +57,9 @@
       <div class="signin-logo">CC</div>
       <div class="signin-title">Probation Support Chat</div>
       <div class="signin-sub">Sign in with your Complete Childcare Microsoft 365 account to access your probation support chat.</div>
-      <button class="btn-signin" id="btnSignin" onclick="msalSignIn()">
+      <button class="btn-signin" id="btnSignin" onclick="msalSignIn()" disabled>
         <svg width="20" height="20" viewBox="0 0 21 21" fill="none"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
-        Sign in with Microsoft 365
+        <span id="btnSigninText">Loading...</span>
       </button>
       <div class="signin-status" id="signinStatus"></div>
       <div class="signin-error" id="signinError"></div>
@@ -120,7 +120,9 @@ function showError(msg) {
   if (el) { el.textContent = msg; el.style.display = 'block'; }
   setStatus('');
   const btn = document.getElementById('btnSignin');
+  const btnTxt = document.getElementById('btnSigninText');
   if (btn) btn.disabled = false;
+  if (btnTxt) btnTxt.textContent = 'Sign in with Microsoft 365';
 }
 
 function isAllowed(email) {
@@ -135,13 +137,14 @@ function applySession(email, name) {
 
 async function msalSignIn() {
   const btn = document.getElementById('btnSignin');
+  const btnTxt = document.getElementById('btnSigninText');
   if (btn) btn.disabled = true;
+  if (btnTxt) btnTxt.textContent = 'Signing in...';
   document.getElementById('signinError').style.display = 'none';
   setStatus('Signing in with Microsoft...');
   try {
-    if (!msalInstance) throw new Error('Auth not ready, please wait a moment and try again.');
+    if (!msalInstance) { showError('Please wait a moment and try again.'); return; }
 
-    // Step 1: Try cached account silent
     const accounts = msalInstance.getAllAccounts();
     if (accounts.length > 0) {
       try {
@@ -152,7 +155,6 @@ async function msalSignIn() {
       } catch (e) { console.warn('[MSAL] Silent failed:', e.message); }
     }
 
-    // Step 2: ssoSilent (works if already signed into M365 in this browser)
     try {
       setStatus('Checking your Microsoft 365 session...');
       const resp = await msalInstance.ssoSilent({ scopes: GRAPH_SCOPES });
@@ -160,7 +162,6 @@ async function msalSignIn() {
       return;
     } catch (e) { console.warn('[MSAL] ssoSilent failed:', e.message); }
 
-    // Step 3: loginPopup (interactive) - redirectUri points to auth.html so popup closes cleanly
     setStatus('Opening Microsoft sign-in...');
     const resp = await msalInstance.loginPopup({ scopes: GRAPH_SCOPES });
     applySession(resp.account.username, resp.account.name);
@@ -188,16 +189,17 @@ function doSignOut() {
     msalInstance = new msal.PublicClientApplication(MSAL_CONFIG);
     await msalInstance.initialize();
 
-    // Handle any pending redirect response
+    // MSAL ready - enable the button
+    const btn = document.getElementById('btnSignin');
+    const btnTxt = document.getElementById('btnSigninText');
+    if (btn) btn.disabled = false;
+    if (btnTxt) btnTxt.textContent = 'Sign in with Microsoft 365';
+
     try {
       const redir = await msalInstance.handleRedirectPromise();
-      if (redir && redir.account) {
-        applySession(redir.account.username, redir.account.name);
-        return;
-      }
+      if (redir && redir.account) { applySession(redir.account.username, redir.account.name); return; }
     } catch (e) { console.warn('[MSAL] handleRedirectPromise:', e.message); }
 
-    // Try cached account
     const accounts = msalInstance.getAllAccounts();
     if (accounts.length > 0) {
       try {
@@ -207,7 +209,6 @@ function doSignOut() {
       } catch (e) { console.warn('[MSAL] Startup silent failed:', e.message); }
     }
 
-    // Try browser ssoSilent (auto sign-in if already in M365 in this browser)
     try {
       const resp = await msalInstance.ssoSilent({ scopes: GRAPH_SCOPES });
       applySession(resp.account.username, resp.account.name);
@@ -217,6 +218,10 @@ function doSignOut() {
     show('signinScreen');
   } catch (e) {
     console.error('[MSAL] Init failed:', e);
+    const btn = document.getElementById('btnSignin');
+    const btnTxt = document.getElementById('btnSigninText');
+    if (btn) btn.disabled = false;
+    if (btnTxt) btnTxt.textContent = 'Sign in with Microsoft 365';
     show('signinScreen');
   }
 })();
