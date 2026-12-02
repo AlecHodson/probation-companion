@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Dixon – Probation Support</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #f4f4f4; display: flex; flex-direction: column; height: 100vh; }
+  .header {
+    background: #1a2e4a;
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-logo {
+    width: 44px; height: 44px;
+    background: #c9a84c;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 18px; color: #1a2e4a;
+    flex-shrink: 0;
+  }
+  .header-text h1 { font-size: 17px; font-weight: bold; }
+  .header-text p { font-size: 12px; opacity: 0.8; margin-top: 2px; }
+  .trial-banner {
+    background: #c9a84c;
+    color: #1a2e4a;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  iframe {
+    flex: 1;
+    border: none;
+    width: 100%;
+    height: 100%;
+  }
+  .footer {
+    background: #1a2e4a;
+    color: #ccc;
+    text-align: center;
+    padding: 8px;
+    font-size: 11px;
+  }
+  .footer a { color: #c9a84c; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-logo">CC</div>
+    <div class="header-text">
+      <h1>John Dixon – Probation Support</h1>
+      <p>Complete Childcare HR | Confidential</p>
+    </div>
+  </div>
+  <div class="trial-banner">
+    This is a trial system – your feedback is appreciated. Please share your thoughts with Alec Hodson.
+  </div>
+  <div class="chat-container">
+    <iframe
+      src="https://aios-api.implementai.net/api/support-team/lines/88bd211f-1ad8-4531-9365-823dc5defbe0/chat"
+      allow="microphone"
+      title="Probation Support Chat">
+    </iframe>
+  </div>
+  <div class="footer">
+    For concerns or to speak to someone directly, contact
+    <a href="mailto:louise.medley@completechildcare.co.uk">Louise Medley</a>
+  </div>
+</body>
+</html>
