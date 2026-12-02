@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Auth</title>
+  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+</head>
+<body>
+<script>
+  const msalInstance = new msal.PublicClientApplication({
+    auth: {
+      clientId: 'c1c5c9f6-f764-4c66-b5ed-c5ac385f669a',
+      authority: 'https://login.microsoftonline.com/c498c1f7-99ac-42e6-bd6f-e819bf40f167',
+      redirectUri: 'https://alechodson.github.io/probation-companion/auth.html'
+    }
+  });
+  msalInstance.initialize().then(() => {
+    msalInstance.handleRedirectPromise().then(() => {
+      window.close();
+    }).catch(e => {
+      console.error(e);
+      window.close();
+    });
+  });
+</script>
+</body>
+</html>

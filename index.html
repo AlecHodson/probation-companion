@@ -1,104 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Dixon - Probation Support</title>
-<script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: column; }
-  .header { background: #0a2240; color: white; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-  .header-left { display: flex; align-items: center; gap: 14px; }
-  .header-logo { width: 38px; height: 38px; background: #c9a84c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #0a2240; }
-  .header-title { font-size: 17px; font-weight: 600; }
-  .header-sub { font-size: 12px; color: #a0b4c8; margin-top: 2px; }
-  .header-right { font-size: 12px; color: #a0b4c8; text-align: right; }
-  .signout-btn { margin-top: 4px; background: transparent; border: 1px solid #a0b4c8; color: #a0b4c8; padding: 3px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; }
-  .signout-btn:hover { background: rgba(255,255,255,0.1); }
-  .trial-banner { background: #c9a84c; color: #0a2240; text-align: center; padding: 8px 16px; font-size: 13px; font-weight: 600; }
-  #signin-screen { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
-  .signin-card { background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 40px 36px; max-width: 420px; width: 100%; text-align: center; }
-  .signin-logo { width: 64px; height: 64px; background: #0a2240; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 26px; font-weight: 700; color: #c9a84c; }
-  .signin-card h2 { color: #0a2240; font-size: 20px; margin-bottom: 8px; }
-  .signin-card p { color: #555; font-size: 14px; margin-bottom: 28px; line-height: 1.5; }
-  .signin-btn { background: #0a2240; color: white; border: none; padding: 13px 28px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
-  .signin-btn:hover { background: #0d2d54; }
-  .signin-btn img { width: 20px; height: 20px; }
-  .signin-error { margin-top: 16px; color: #c0392b; font-size: 13px; background: #fdf0ef; border-radius: 6px; padding: 10px 14px; display: none; }
-  .signin-status { margin-top: 14px; color: #888; font-size: 13px; min-height: 20px; }
-  #denied-screen { flex: 1; display: none; align-items: center; justify-content: center; padding: 40px 20px; }
-  .denied-card { background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 40px 36px; max-width: 420px; width: 100%; text-align: center; }
-  .denied-icon { font-size: 48px; margin-bottom: 16px; }
-  .denied-card h2 { color: #c0392b; font-size: 20px; margin-bottom: 10px; }
-  .denied-card p { color: #555; font-size: 14px; line-height: 1.6; }
-  .denied-card a { color: #0a2240; font-weight: 600; }
-  .retry-btn { margin-top: 20px; background: #0a2240; color: white; border: none; padding: 10px 24px; border-radius: 6px; font-size: 14px; cursor: pointer; }
-  #chat-screen { flex: 1; display: none; flex-direction: column; }
-  .chat-container { flex: 1; display: flex; flex-direction: column; padding: 16px; max-width: 900px; width: 100%; margin: 0 auto; }
-  .chat-frame { flex: 1; border: none; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); min-height: calc(100vh - 200px); background: white; }
-  .chat-footer { text-align: center; padding: 12px; font-size: 12px; color: #888; }
-  .chat-footer a { color: #0a2240; font-weight: 600; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probation Support Chat | Complete Childcare Group</title>
+  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: column; }
+    .header { background: #0d2240; color: #fff; padding: 0 24px; height: 56px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .header-logo { width: 36px; height: 36px; background: #c9a84c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #0d2240; flex-shrink: 0; }
+    .header-title { font-size: 16px; font-weight: 600; }
+    .header-sub { font-size: 12px; opacity: 0.7; }
+    .trial-banner { background: #c9a84c; color: #0d2240; text-align: center; padding: 8px 16px; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+    .main { flex: 1; display: flex; flex-direction: column; }
+    .signin-screen { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .signin-card { background: #fff; border-radius: 12px; padding: 40px 32px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
+    .signin-logo { width: 64px; height: 64px; background: #0d2240; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; color: #c9a84c; margin: 0 auto 20px; }
+    .signin-title { font-size: 20px; font-weight: 700; color: #0d2240; margin-bottom: 8px; }
+    .signin-sub { font-size: 14px; color: #666; margin-bottom: 28px; line-height: 1.5; }
+    .btn-signin { background: #0d2240; color: #fff; border: none; border-radius: 8px; padding: 14px 24px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s; }
+    .btn-signin:hover { background: #1a3a6b; }
+    .btn-signin:disabled { opacity: 0.6; cursor: not-allowed; }
+    .signin-status { margin-top: 14px; font-size: 13px; color: #666; min-height: 20px; }
+    .signin-error { margin-top: 12px; background: #fff0f0; border: 1px solid #ffcccc; border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #c0392b; display: none; }
+    .denied-screen { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .denied-card { background: #fff; border-radius: 12px; padding: 40px 32px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
+    .denied-icon { font-size: 48px; margin-bottom: 16px; }
+    .denied-title { font-size: 20px; font-weight: 700; color: #0d2240; margin-bottom: 8px; }
+    .denied-sub { font-size: 14px; color: #666; line-height: 1.5; }
+    .btn-signout { margin-top: 20px; background: #f4f6f9; color: #0d2240; border: 1px solid #ddd; border-radius: 8px; padding: 10px 20px; font-size: 14px; cursor: pointer; }
+    .chat-screen { flex: 1; display: flex; flex-direction: column; }
+    .chat-topbar { background: #fff; border-bottom: 1px solid #e8ecf0; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .chat-user { font-size: 13px; color: #555; }
+    .chat-user strong { color: #0d2240; }
+    .btn-signout-small { background: none; border: 1px solid #ddd; border-radius: 6px; padding: 5px 12px; font-size: 12px; color: #666; cursor: pointer; }
+    .chat-frame { flex: 1; border: none; width: 100%; }
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="header-left">
-    <div class="header-logo">CC</div>
-    <div>
-      <div class="header-title">Probation Support</div>
-      <div class="header-sub">Complete Childcare Group</div>
+  <div class="header-logo">CC</div>
+  <div>
+    <div class="header-title">Probation Support Chat</div>
+    <div class="header-sub">Complete Childcare Group</div>
+  </div>
+</div>
+<div class="trial-banner">Trial System &mdash; Your feedback is appreciated. Please share any comments with Alec Hodson.</div>
+
+<div class="main">
+
+  <div class="signin-screen" id="signinScreen">
+    <div class="signin-card">
+      <div class="signin-logo">CC</div>
+      <div class="signin-title">Probation Support Chat</div>
+      <div class="signin-sub">Sign in with your Complete Childcare Microsoft 365 account to access your probation support chat.</div>
+      <button class="btn-signin" id="btnSignin" onclick="msalSignIn()">
+        <svg width="20" height="20" viewBox="0 0 21 21" fill="none"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+        Sign in with Microsoft 365
+      </button>
+      <div class="signin-status" id="signinStatus"></div>
+      <div class="signin-error" id="signinError"></div>
     </div>
   </div>
-  <div class="header-right" id="user-info" style="display:none;">
-    <div id="user-name"></div>
-    <button class="signout-btn" onclick="doSignOut()">Sign out</button>
-  </div>
-</div>
 
-<div class="trial-banner">
-  Trial System &mdash; Your feedback is appreciated. Please share any comments with Alec Hodson.
-</div>
-
-<div id="signin-screen">
-  <div class="signin-card">
-    <div class="signin-logo">CC</div>
-    <h2>Probation Support Chat</h2>
-    <p>Sign in with your Complete Childcare Microsoft 365 account to access your probation support chat.</p>
-    <button class="signin-btn" onclick="doSignIn()">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft"/>
-      Sign in with Microsoft 365
-    </button>
-    <div class="signin-error" id="signin-error"></div>
-    <div class="signin-status" id="signin-status"></div>
-  </div>
-</div>
-
-<div id="denied-screen">
-  <div class="denied-card">
-    <div class="denied-icon">&#128274;</div>
-    <h2>Access Restricted</h2>
-    <p>This page is only available to authorised users.<br><br>
-    If you believe you should have access, please contact
-    <a href="mailto:louise.medley@completechildcare.co.uk">Louise Medley</a>.</p>
-    <button class="retry-btn" onclick="doSignOut()">Sign in with a different account</button>
-  </div>
-</div>
-
-<div id="chat-screen">
-  <div class="chat-container">
-    <iframe
-      class="chat-frame"
-      id="chat-frame"
-      src=""
-      allow="microphone; camera"
-      title="Probation Support Chat">
-    </iframe>
-    <div class="chat-footer">
-      Need to speak to someone? Contact <a href="mailto:louise.medley@completechildcare.co.uk">Louise Medley</a> at HR.
+  <div class="denied-screen hidden" id="deniedScreen">
+    <div class="denied-card">
+      <div class="denied-icon">&#128274;</div>
+      <div class="denied-title">Access Restricted</div>
+      <div class="denied-sub">This page is only available to authorised users. If you believe this is an error, please contact Louise Medley at <a href="mailto:louise.medley@completechildcare.co.uk">louise.medley@completechildcare.co.uk</a>.</div>
+      <button class="btn-signout" onclick="doSignOut()">Sign out</button>
     </div>
   </div>
+
+  <div class="chat-screen hidden" id="chatScreen">
+    <div class="chat-topbar">
+      <div class="chat-user">Signed in as <strong id="userLabel"></strong></div>
+      <button class="btn-signout-small" onclick="doSignOut()">Sign out</button>
+    </div>
+    <iframe class="chat-frame" id="chatFrame" src="https://aios-api.implementai.net/api/support-team/lines/88bd211f-1ad8-4531-9365-823dc5defbe0/chat" allow="microphone; camera"></iframe>
+  </div>
+
 </div>
 
 <script>
@@ -106,95 +90,134 @@ const MSAL_CONFIG = {
   auth: {
     clientId: 'c1c5c9f6-f764-4c66-b5ed-c5ac385f669a',
     authority: 'https://login.microsoftonline.com/c498c1f7-99ac-42e6-bd6f-e819bf40f167',
-    redirectUri: 'https://alechodson.github.io/probation-companion/'
+    redirectUri: 'https://alechodson.github.io/probation-companion/auth.html',
+    navigateToLoginRequestUrl: false
   },
-  cache: { cacheLocation: 'localStorage', storeAuthStateInCookie: true }
+  cache: {
+    cacheLocation: 'localStorage',
+    storeAuthStateInCookie: true
+  }
 };
 
-const ALLOWED_USERS = [
-  'john.dixon@completechildcare.co.uk',
-  'alec.hodson@completechildcare.co.uk'
-];
+const GRAPH_SCOPES = ['User.Read'];
+const ALLOWLIST = ['john.dixon@completechildcare.co.uk', 'alec.hodson@completechildcare.co.uk'];
 
-const CHAT_URL = 'https://aios-api.implementai.net/api/support-team/lines/88bd211f-1ad8-4531-9365-823dc5defbe0/chat';
+let msalInstance = null;
 
-const msalInstance = new msal.PublicClientApplication(MSAL_CONFIG);
-
-function setStatus(msg) { document.getElementById('signin-status').textContent = msg; }
-function showError(msg) { const el = document.getElementById('signin-error'); el.textContent = msg; el.style.display = 'block'; }
-
-function showScreen(name) {
-  document.getElementById('signin-screen').style.display = name === 'signin' ? 'flex' : 'none';
-  document.getElementById('denied-screen').style.display = name === 'denied' ? 'flex' : 'none';
-  document.getElementById('chat-screen').style.display = name === 'chat' ? 'flex' : 'none';
+function show(id) {
+  ['signinScreen', 'deniedScreen', 'chatScreen'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
 }
 
-function grantAccess(account) {
-  document.getElementById('user-info').style.display = 'block';
-  document.getElementById('user-name').textContent = account.name || account.username;
-  document.getElementById('chat-frame').src = CHAT_URL;
-  showScreen('chat');
+function setStatus(msg) {
+  const el = document.getElementById('signinStatus');
+  if (el) el.textContent = msg;
 }
 
-function checkAccess(account) {
-  const email = (account.username || '').toLowerCase().trim();
-  if (ALLOWED_USERS.includes(email)) {
-    grantAccess(account);
-  } else {
-    showScreen('denied');
-  }
+function showError(msg) {
+  const el = document.getElementById('signinError');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+  setStatus('');
+  const btn = document.getElementById('btnSignin');
+  if (btn) btn.disabled = false;
 }
 
-// Use loginRedirect as primary — avoids all popup blocking issues
-async function doSignIn() {
+function isAllowed(email) {
+  return ALLOWLIST.includes((email || '').toLowerCase().trim());
+}
+
+function applySession(email, name) {
+  if (!isAllowed(email)) { show('deniedScreen'); return; }
+  document.getElementById('userLabel').textContent = name || email;
+  show('chatScreen');
+}
+
+async function msalSignIn() {
+  const btn = document.getElementById('btnSignin');
+  if (btn) btn.disabled = true;
+  document.getElementById('signinError').style.display = 'none';
+  setStatus('Signing in with Microsoft...');
   try {
-    setStatus('Redirecting to Microsoft sign-in...');
-    await msalInstance.loginRedirect({
-      scopes: ['User.Read'],
-      prompt: 'select_account'
-    });
+    if (!msalInstance) throw new Error('Auth not ready, please wait a moment and try again.');
+
+    // Step 1: Try cached account silent
+    const accounts = msalInstance.getAllAccounts();
+    if (accounts.length > 0) {
+      try {
+        setStatus('Signing in silently...');
+        const resp = await msalInstance.acquireTokenSilent({ scopes: GRAPH_SCOPES, account: accounts[0] });
+        applySession(resp.account.username, resp.account.name);
+        return;
+      } catch (e) { console.warn('[MSAL] Silent failed:', e.message); }
+    }
+
+    // Step 2: ssoSilent (works if already signed into M365 in this browser)
+    try {
+      setStatus('Checking your Microsoft 365 session...');
+      const resp = await msalInstance.ssoSilent({ scopes: GRAPH_SCOPES });
+      applySession(resp.account.username, resp.account.name);
+      return;
+    } catch (e) { console.warn('[MSAL] ssoSilent failed:', e.message); }
+
+    // Step 3: loginPopup (interactive) - redirectUri points to auth.html so popup closes cleanly
+    setStatus('Opening Microsoft sign-in...');
+    const resp = await msalInstance.loginPopup({ scopes: GRAPH_SCOPES });
+    applySession(resp.account.username, resp.account.name);
+
   } catch (e) {
-    setStatus('');
-    showError('Sign-in failed. Please try again or contact IT support.');
+    console.error('[MSAL] Sign-in error:', e);
+    showError('Sign-in failed: ' + (e.message || 'Unknown error. Please try again.'));
   }
 }
 
 function doSignOut() {
-  msalInstance.logoutRedirect().catch(() => {});
-}
-
-(async function init() {
-  try {
-    await msalInstance.initialize();
-
-    // Handle return from redirect
-    const redirectResult = await msalInstance.handleRedirectPromise();
-    if (redirectResult && redirectResult.account) {
-      checkAccess(redirectResult.account);
-      return;
-    }
-
-    // Check for cached account
+  try { localStorage.clear(); } catch (e) {}
+  if (msalInstance) {
     const accounts = msalInstance.getAllAccounts();
     if (accounts.length > 0) {
-      checkAccess(accounts[0]);
+      msalInstance.logoutRedirect({ account: accounts[0], postLogoutRedirectUri: 'https://alechodson.github.io/probation-companion/' });
       return;
     }
+  }
+  show('signinScreen');
+}
 
-    // Try silent SSO
-    setStatus('Checking for existing sign-in...');
+(async function () {
+  try {
+    msalInstance = new msal.PublicClientApplication(MSAL_CONFIG);
+    await msalInstance.initialize();
+
+    // Handle any pending redirect response
     try {
-      const silentResult = await msalInstance.ssoSilent({ scopes: ['User.Read'] });
-      if (silentResult && silentResult.account) {
-        checkAccess(silentResult.account);
+      const redir = await msalInstance.handleRedirectPromise();
+      if (redir && redir.account) {
+        applySession(redir.account.username, redir.account.name);
         return;
       }
-    } catch (e) {
-      // No silent session - show sign-in button
+    } catch (e) { console.warn('[MSAL] handleRedirectPromise:', e.message); }
+
+    // Try cached account
+    const accounts = msalInstance.getAllAccounts();
+    if (accounts.length > 0) {
+      try {
+        const resp = await msalInstance.acquireTokenSilent({ scopes: GRAPH_SCOPES, account: accounts[0] });
+        applySession(resp.account.username, resp.account.name);
+        return;
+      } catch (e) { console.warn('[MSAL] Startup silent failed:', e.message); }
     }
-    setStatus('');
+
+    // Try browser ssoSilent (auto sign-in if already in M365 in this browser)
+    try {
+      const resp = await msalInstance.ssoSilent({ scopes: GRAPH_SCOPES });
+      applySession(resp.account.username, resp.account.name);
+      return;
+    } catch (e) { console.warn('[MSAL] Startup ssoSilent failed:', e.message); }
+
+    show('signinScreen');
   } catch (e) {
-    setStatus('');
+    console.error('[MSAL] Init failed:', e);
+    show('signinScreen');
   }
 })();
 </script>
